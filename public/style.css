@@ -346,6 +346,26 @@ aside {
   animation: pust 1.6s ease-in-out infinite;
 }
 
+/* Av og til tar en mus som står i ro, én backflip (se tilfeldigBackflip() i game.js).
+   Musen ser mot høyre, så en backflip er å rulle bakover (mot klokka). */
+.mus-kropp.backflip {
+  transform-origin: 50% 50%;
+  animation: backflip 0.8s ease-in-out;
+}
+
+@keyframes backflip {
+  0%   { transform: translateY(0) rotate(0deg); }
+  20%  { transform: translateY(2px) rotate(0deg); }
+  60%  { transform: translateY(-28px) rotate(-240deg); }
+  100% { transform: translateY(0) rotate(-360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mus-kropp.backflip {
+    animation: none;
+  }
+}
+
 .hopper .mus-kropp,
 .feirer .mus-kropp {
   animation: none;
