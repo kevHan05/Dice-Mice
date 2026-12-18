@@ -114,6 +114,7 @@ Ting jeg ikke hadde beskrevet, men som prototypen måtte ha en verdi for.
 - Terningen ruller i 0,7 sekunder (`TRILLE_TID`), og hvert hopp tar 0,28 sekunder (`HOPP_TID`). Musen hopper felt for felt.
 - Feltet musen skal til, lyser gult i et halvt sekund før den hopper (`LYS_TID`).
 - Musene står litt og vipper mens de venter.
+- Av og til (hvert 6.–15. sekund, `BACKFLIP_MIN`/`BACKFLIP_MAKS`) tar en tilfeldig mus som står i ro, én backflip (0,8 sekunder). Ikke mens den hopper, duellerer eller feirer, ikke for mus som har gått, ikke etter seier, ikke når fanen er skjult og ikke med redusert bevegelse. Det er bare pynt, så hver enhet velger sine egne backflips, og de er ikke like hos alle (issue #59).
 
 ### Spesialfelt
 
@@ -229,6 +230,7 @@ Ting jeg ikke hadde beskrevet, men som prototypen måtte ha en verdi for.
 - **Maler for issues og PR-er** (issue #26) – `oppgave.md`, `feil.md` og `pull_request_template.md` i `.github/`. github-flyt-skillen bruker de samme malene, og tester-subagenten kjøres bare når spillet kan være påvirket. Malene vises på GitHub når de ligger i `main`.
 - **Museduell** (issue #51) – lander en mus der en annen mus står, blir det duell. Hver spiller kaster sin egen terning: høyest går 2 felt frem, lavest 2 tilbake, og likt gir nytt kast. Musene ser sint på hverandre uten å røre hverandre, og vinneren hopper av glede. Detaljene står under «Museduell». Testet med `tester` (BESTÅTT, runde 4) og `tilgjengelighet` (funnene fra duellen er rettet). `skjermbilder/51-*.png`.
 - **Flerspiller over nettet** (issue #56) – hver spiller på sin egen enhet, telefon og PC sammen. En Node-server (`server.js`, Express og Socket.IO) viser `public/`, og reglene ligger bare på serveren (`spillregler.js`): nettleseren sender ønsker («kast»), og serveren sender hendelsene og tilstanden til alle i rommet. Rom med kode, vert, lobby og emoji hos alle (detaljene står under «Spillere og start»). Ny `Dockerfile` med Node, og spillet ligger på Render (https://dice-mice.onrender.com). GitHub Pages sender videre til Render. Testet med Playwright: to faner og en fane i telefonstørrelse som egen enhet (`skjermbilder/56-*.png`), 1000 simulerte spill gjennom `spillregler.js`, `docker build`/`docker run`, og jeg har spilt på Render.
+- **Backflip av og til** (issue #59) – en tilfeldig mus som står i ro, tar av og til en backflip. Detaljene står under «Terning og bevegelse». Testet: BESTÅTT, `skjermbilder/59-*.png`.
 
 ## Pågår og planlagt
 

@@ -43,6 +43,8 @@ const SUR_TID = 3000;        // millisekunder katten er sur før den sovner igje
 const SALTO_TID = 700;      // millisekunder for én backflip
 const SALTO_PAUSE = 300;     // pause mellom hver backflip
 const SALTO_HOYDE = 45;      // hvor høyt vinnermusen hopper når den tar backflip
+const BACKFLIP_MIN = 6000;   // korteste ventetid før en tilfeldig mus tar backflip
+const BACKFLIP_MAKS = 15000; // lengste ventetid før en tilfeldig mus tar backflip
 const ANTALL_KONFETTI = 80;
 const KONFETTI_FARGER = ['#e8a317', '#7cc576', '#e89aa6', '#ffd54a', '#6fa8dc', '#d9534f'];
 
@@ -578,6 +580,38 @@ function startSalto(g, x, y, skala, nr) {
     requestAnimationFrame(ramme);
   }
   requestAnimationFrame(ramme);
+}
+
+// ---------- Backflip av og til ----------
+// Med ujevne mellomrom tar en tilfeldig mus som står i ro, én backflip (se .backflip i style.css).
+// Det er bare pynt, så hver nettleser velger sine egne backflips.
+function planleggBackflip() {
+  const ventetid = BACKFLIP_MIN + Math.random() * (BACKFLIP_MAKS - BACKFLIP_MIN);
+  setTimeout(() => {
+    tilfeldigBackflip();
+    planleggBackflip();
+  }, ventetid);
+}
+
+function tilfeldigBackflip() {
+  if (spillet.hidden || ferdig || document.hidden || reduserBevegelse()) return;
+  // Bare mus som står i ro: ikke de som hopper, duellerer, feirer eller har gått
+  const iRo = museGrupper
+    .map((g, i) => ({ g, i }))
+    .filter(({ g, i }) => spillere[i] && spillere[i].tilkoblet &&
+      !['hopper', 'sint', 'glad', 'feirer'].some((klasse) => g.classList.contains(klasse)));
+  if (iRo.length === 0) return;
+  const { g } = iRo[Math.floor(Math.random() * iRo.length)];
+  const kropp = g.querySelector('.mus-kropp');
+  if (!kropp || kropp.classList.contains('backflip')) return;
+  // Vippingen har en egen forsinkelse per mus (se tegnMusene). Backflipen skal starte med en gang.
+  const forsinkelse = kropp.style.animationDelay;
+  kropp.style.animationDelay = '0s';
+  kropp.classList.add('backflip');
+  kropp.addEventListener('animationend', () => {
+    kropp.classList.remove('backflip');
+    kropp.style.animationDelay = forsinkelse;
+  }, { once: true });
 }
 
 // Vinnermusen tar backflips ved osten, og konfetti faller over brettet
@@ -1322,3 +1356,4 @@ kastKnapp.addEventListener('click', kastTerning);
 pallKnapp.addEventListener('click', visPallen);
 spillIgjenKnapp.addEventListener('click', () => socket.emit('spillIgjen'));
 lobbyKnapp.addEventListener('click', () => socket.emit('tilLobby'));
+planleggBackflip();
